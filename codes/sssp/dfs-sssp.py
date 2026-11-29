@@ -1,9 +1,39 @@
-def dfs(g, u):
-    if u not in visited:
-        visited.append(u)
-        for v in g[u]:
-            dfs(g, v)
-        label.append(u)  # 后序DFS可以保得到结点的逆拓扑序
+from restore_path import restore_path
+
+INF = float("inf")
+
+
+def topo_sort_dfs(g: dict[str, dict[str, int | float]], s: str = "s") -> list[str]:
+    """基于深度优先搜索(DFS)的拓扑排序"""
+    visited: set = set()  # 已访问集合
+    order: list[str] = []  # 访问顺序列表
+
+    def dfs(u: str) -> None:
+        """递归实现的DFS"""
+        if u not in visited:  # 若u未访问过
+            visited.add(u)  # 加入已访问集合
+            for v in g[u].keys():  # 遍历所有边(u,v)
+                dfs(v)
+            order.append(u)  # 后序DFS得到结点的逆拓扑序
+
+    dfs(s)
+    order.reverse()  # 逆转得到拓扑序
+    return order
+
+
+def dag_sssp(
+    g: dict[str, dict[str, int | float]], s: str = "s"
+) -> tuple[dict[str, int | float], dict[str, str]]:
+    """基于DFS的有向无环图(DAG)最短路径"""
+    order: list[str] = topo_sort_dfs(g, s)  # 拓扑序
+    dist: dict[str, float | int] = {v: INF for v in g}  # 距离表
+    pred: dict[str, str | None] = {v: None for v in g}  # 前驱表
+    dist[s] = 0
+    for u in order:  # 每个点被松弛时 其所有前驱已就绪
+        for v, weight in g[u].items():  # 遍历所有边(u,v)
+            if dist[v] > dist[u] + weight:  # 边(u,v)可以松弛
+                dist[v], pred[v] = dist[u] + weight, u  # 更新距离和前驱
+    return dist, pred
 
 
 g = {
@@ -13,32 +43,17 @@ g = {
     "c": {"e": 10},
     "d": {"e": 1, "f": -3},
     "e": {"f": 1},
-    "f": {}
+    "f": {},
 }
-visited, label = [], []
-dfs(g, "s")
-label.reverse()  # 反转得到拓扑序
-print(label)
-# -------------------------------------------
-# ['s', 'a', 'b', 'd', 'c', 'e', 'f']
-
-gg = {}  # g记录每个点的出边 gg记录每个点的入边
-for u in g:
-    gg[u] = {}
-for u in g:
-    for v in g[u]:
-        gg[v][u] = g[u][v]
-
-dist, pred = {"s": 0}, {"s": None}
-for v in label:  # 按拓扑序遍历求最短路径
-    if v != "s":
-        dist[v] = float("inf")
-        for u in gg[v]:
-            if dist[v] > dist[u] + gg[v][u]:
-                dist[v] = dist[u] + gg[v][u]
-                pred[v] = u
-print(dist)
-print(pred)
+dist, pred = dag_sssp(g)
+for t in g:
+    path = restore_path(pred, t)
+    print(f"{t}: {dist[t]:>2}, {path}")
 # ----------------------------------------------------------------------
-# {'s': 0, 'a': 3, 'b': 8, 'd': 13, 'c': 6, 'e': 8, 'f': 9}
-# {'s': None, 'a': 's', 'b': 's', 'd': 'b', 'c': 'b', 'e': 'b', 'f': 'e'}
+# s:  0, s
+# a:  3, s -> a
+# b:  8, s -> b
+# c:  6, s -> b -> c
+# d: 13, s -> b -> d
+# e:  8, s -> b -> e
+# f:  9, s -> b -> e -> f

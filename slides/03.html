@@ -133,8 +133,8 @@
 \begin{align}
     (\diamondsuit) \quad T(n) = 
     \begin{cases} 
-        n^{\log_b a} \cdot T(1) + c \cdot n^d \cdot \log_b n, &amp; 若a = b^d \\
-        n^{\log_b a} \cdot T(1) + c \cdot (n^d - n^{\log_b a})/(1 - a/b^d), &amp; 若a \ne b^d
+        n^{\log_b a} \cdot T(1) + c \cdot n^d \cdot \log_b n, &amp; \text{若} ~ a = b^d \\
+        n^{\log_b a} \cdot T(1) + c \cdot (n^d - n^{\log_b a})/(1 - a/b^d), &amp; \text{若} ~ a \ne b^d
     \end{cases}
 \end{align}
 </p>
@@ -2216,9 +2216,9 @@ time_cost <span class="token operator">=</span> np<span class="token punctuation
 \end{align}
 </p>
 <p>故<span class="mathjax-exps">$g(n) = \Theta (n^{\log_b a} \lg \lg n)$</span>占主导，从而<span class="mathjax-exps">$T(n) = \Theta (n^{\log_b a} \lg \lg n)$</span></p>
-</section><section><section data-notes="" lineno="2356" class="slide " data-source-line="2356" data-h="38" data-v="0"><h5 id="拓展-akra-bazzi-法">拓展 Akra-Bazzi 法 </h5>
+</section><section><section data-notes="" lineno="2356" class="slide " data-source-line="2356" data-h="38" data-v="0"><h5 id="akra-bazzi-法">Akra-Bazzi 法 </h5>
 <hr>
-<p>Akra-Bazzi 法可以处理子问题非平衡的情形</p>
+<p>可以处理子问题非平衡的情形</p>
 <p>
 \begin{align}
     T(n) = f(n) + \sum_{i=1}^k a_i \cdot T(n/b_i)
@@ -2233,7 +2233,7 @@ time_cost <span class="token operator">=</span> np<span class="token punctuation
 \end{align}
 </p>
 <p>注意<span class="mathjax-exps">$\sum_{i=1}^k a_i / b_i^p \rightarrow \begin{cases} 0, &amp; p \rightarrow \infty \\ \infty, &amp; p \rightarrow -\infty \end{cases}$</span>，满足要求的<span class="mathjax-exps">$p$</span>总是存在的</p>
-</section><section vertical="true" data-notes="" lineno="2384" class="slide " data-source-line="2384" data-h="38" data-v="1"><h5 id="拓展-akra-bazzi-法-1">拓展 Akra-Bazzi 法 </h5>
+</section><section vertical="true" data-notes="" lineno="2384" class="slide " data-source-line="2384" data-h="38" data-v="1"><h5 id="akra-bazzi-法-1">Akra-Bazzi 法 </h5>
 <hr>
 <p>设实数<span class="mathjax-exps">$p$</span>满足<span class="mathjax-exps">$\sum_{i=1}^k a_i / b_i^p = 1$</span>，则</p>
 <p>
@@ -2251,7 +2251,7 @@ time_cost <span class="token operator">=</span> np<span class="token punctuation
     &amp; = \Theta ( n \ln n )
 \end{align}
 </p>
-</section><section vertical="true" data-notes="" lineno="2411" class="slide " data-source-line="2411" data-h="38" data-v="2"><h5 id="拓展-akra-bazzi-法-2">拓展 Akra-Bazzi 法 </h5>
+</section><section vertical="true" data-notes="" lineno="2411" class="slide " data-source-line="2411" data-h="38" data-v="2"><h5 id="akra-bazzi-法-2">Akra-Bazzi 法 </h5>
 <hr>
 <p>设实数<span class="mathjax-exps">$p$</span>满足<span class="mathjax-exps">$\sum_{i=1}^k a_i / b_i^p = 1$</span>，则</p>
 <p>

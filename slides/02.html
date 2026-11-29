@@ -199,7 +199,7 @@
     <li>$O(g(n))$和$\Omega(g(n))$是<span class="blue">函数集合</span>，$g(n)$本身也需渐近非负，否则集合为空</li>
     <li>$f(n) \in O(g(n))$记为$f(n) = O(g(n))$，$f(n) = \Omega(g(n))$同理，方便运算</li>
 </ol>
-<p class="footnote book"> $\exists$表示“存在”，Exist首字母“E”的左右翻转；$\forall$表示“任意/所有”，All首字母“A”的上下翻转</p>
+<p class="footnote info"> $\exists$表示“存在”，Exist首字母“E”的左右翻转；$\forall$表示“任意/所有”，All首字母“A”的上下翻转</p>
 </section><section vertical="true" data-notes="" lineno="159" class="slide " data-source-line="159" data-h="2" data-v="1"><h5 id="多项式的渐近界">多项式的渐近界 </h5>
 <hr>
 <p>对<span class="mathjax-exps">$d$</span>阶多项式<span class="mathjax-exps">$p(n) = a_d n^d + a_{d-1} n^{d-1} + \cdots + a_1 n + a_0$</span>，其中<span class="mathjax-exps">$a_d &gt; 0$</span></p>
@@ -304,7 +304,7 @@
 </ul>
 <div class="top2"></div>
 <p>例：<span class="mathjax-exps">$2 n^2 = \omega (n)$</span>，<span class="mathjax-exps">$2 n^2 \ne \omega(n^2)$</span></p>
-<p class="footnote comments"> $\lim_{n \rightarrow \infty} f(n) / g(n) = \infty$在数学上是不严谨的写法，这里只是为了与$o$的$\lim_{n \rightarrow \infty} f(n) / g(n) = 0$对应</p>
+<p class="footnote commenting"> $\lim_{n \rightarrow \infty} f(n) / g(n) = \infty$在数学上是不严谨的写法，这里只是为了与$o$的$\lim_{n \rightarrow \infty} f(n) / g(n) = 0$对应</p>
 </section><section vertical="true" data-notes="" lineno="321" class="slide " data-source-line="321" data-h="5" data-v="1"><h5 id="多项式的渐近界-2">多项式的渐近界 </h5>
 <hr>
 <p>对<span class="mathjax-exps">$p(n) = \sum_{i=0}^d a_i n^i, ~ (a_d &gt; 0)$</span>，记<span class="mathjax-exps">$q(n) \triangleq \frac{p(n)}{n^d} \xrightarrow{~ n \rightarrow \infty ~} a_d$</span></p>
@@ -340,7 +340,7 @@
 </ul>
 <div class="top2"></div>
 <p>累加中的渐近界，如<span class="mathjax-exps">$\sum_{i=1}^n \Theta (i)$</span>，表示的是<span class="mathjax-exps">$\sum_{i=1}^n (a i + b)$</span>，而不是<span class="mathjax-exps">$\Theta (1) + \Theta (2) + \cdots + \Theta (n)$</span>，后者不是良定义的</p>
-<p class="footnote comments"> 若不致引起误解，尽可能滥用 (abuse) 符号，可以简化表达</p>
+<p class="footnote commenting"> 若不致引起误解，尽可能滥用 (abuse) 符号，可以简化表达</p>
 </section></section><section><section data-notes="" lineno="379" class="slide " data-source-line="379" data-h="7" data-v="0"><h5 id="渐近界的相互关系">渐近界的相互关系 </h5>
 <hr>
 <div class="threelines left8 righta">

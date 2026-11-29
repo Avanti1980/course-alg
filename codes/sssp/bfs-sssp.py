@@ -1,53 +1,64 @@
-def bfs(g, s):
-    visted = [s]  # 初始化已访问列表
-    q = [s]  # 源点入队
-    while q:  # 当队列非空时
-        u = q.pop(0)  # 队首元素出队
-        for v in g[u]:  # 对每条边(u,v)
-            if v not in visted:
-                visted.append(v)
-                q.append(v)  # 点v入队
-    return visted
+from restore_path import restore_path
+import queue
+
+INF = float("inf")
 
 
-def init_sssp(g, s):
-    dist, pred = dict(), dict()
-    for v in g:
-        dist[v] = float("inf") if v != s else 0
-        pred[v] = None
-    return dist, pred
+def bfs(g: dict[str, list[str]], s: str = "s") -> list[str]:
+    """从点s开始的广度优先搜索(BFS)"""
+    visited: set = {s}  # 已访问集合
+    order: list[str] = [s]  # 访问顺序列表
+    q: queue[str] = queue.Queue()
+    q.put(s)  # 源点入队
+    while not q.empty():  # 当队列非空
+        u = q.get()  # 队首元素出队
+        for v in g[u]:  # 遍历所有边(u,v)
+            if v not in visited:  # 若v未访问过
+                visited.add(v)  # 加入已访问集合
+                order.append(v)  # 加入访问顺序列表
+                q.put(v)  # 点v入队
+    return order
 
 
-def bfs_sssp(g, s):
-    dist, pred = init_sssp(g, s)  # 初始化距离和前驱
-    q = [s]  # 源点入队
-    while q:  # 当队列非空时
-        u = q.pop(0)  # 队首元素出队
-        for v in g[u]:  # 对每条边(u,v)
-            if dist[v] > dist[u] + 1:  # 若可以松弛
-                dist[v] = dist[u] + 1  # 更新距离
-                pred[v] = u  # 更新前驱
-                q.append(v)  # 点v入队
+def bfs_sssp(
+    g: dict[str, list[str]], s: str = "s"
+) -> tuple[dict[str, int], dict[str, str | None]]:
+    """基于BFS的无权图最短路径"""
+    dist: dict[str, float | int] = {v: INF for v in g}  # 距离表
+    pred: dict[str, str | None] = {v: None for v in g}  # 前驱表
+    q: queue[str] = queue.Queue()
+    dist[s] = 0
+    q.put(s)  # 源点入队
+    while not q.empty():  # 当队列非空
+        u = q.get()  # 队首元素出队
+        for v in g[u]:  # 遍历所有边(u,v)
+            # BFS中首次发现即最短 dist[v]==INF可替代visited
+            if dist[v] == INF:
+                dist[v], pred[v] = dist[u] + 1, u  # 更新距离和前驱
+                q.put(v)  # 点v入队
     return dist, pred
 
 
 g = {
-    "s": ["a", "b"],            #    a     e
-    "a": ["s", "c"],            #   / \   /|
-    "b": ["s", "c", "d"],       #  /   \ / |
-    "c": ["a", "b", "d", "e"],  # s     c  |
-    "d": ["b", "c", "e"],       #  \   / \ |
-    "e": ["c", "d"],            #   \ /   \|
-}                               #    b-----d
+    "s": ["a", "b"],
+    "a": [],
+    "b": ["c"],
+    "c": ["a", "d"],
+    "d": ["b"],
+    "e": ["c", "d"],
+}
+print(bfs(g))
+# -------------------------------------
+# ['s', 'a', 'b', 'c', 'd']
 
-visited = bfs(g, "s")
-print(visited)
-# --------------------------------------------
-# ['s', 'a', 'b', 'c', 'd', 'e']
-
-dist, pred = bfs_sssp(g, "s")
-print(dist)
-print(pred)
-# --------------------------------------------
-# {'s': 0, 'a': 1, 'b': 1, 'c': 2, 'd': 2, 'e': 3}
-# {'s': None, 'a': 's', 'b': 's', 'c': 'a', 'd': 'b', 'e': 'c'}
+dist, pred = bfs_sssp(g)
+for t in g:
+    path = restore_path(pred, t)
+    print(f"{t}: {dist[t]:>3}, {path}")
+# -------------------------------------
+# s:   0, s
+# a:   1, s -> a
+# b:   1, s -> b
+# c:   2, s -> b -> c
+# d:   3, s -> b -> c -> d
+# e: inf, None
