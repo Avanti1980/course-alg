@@ -2,6 +2,7 @@ from restore_path import restore_path
 import queue
 
 INF = float("inf")
+Numeric = int | float
 
 
 def bfs(g: dict[str, list[str]], s: str = "s") -> list[str]:
@@ -24,8 +25,8 @@ def bfs_sssp(
     g: dict[str, list[str]], s: str = "s"
 ) -> tuple[dict[str, int], dict[str, str | None]]:
     """基于BFS的无权图最短路径"""
-    dist: dict[str, float | int] = {v: INF for v in g}  # 距离表
-    pred: dict[str, str | None] = {v: None for v in g}  # 前驱表
+    dist: dict[str, Numeric] = {v: INF for v in g}  # 最短路径长度表
+    pred: dict[str, str | None] = {v: None for v in g}  # 前驱结点表
     q: queue[str] = queue.Queue()
     dist[s] = 0
     q.put(s)  # 源点入队
@@ -39,7 +40,7 @@ def bfs_sssp(
     return dist, pred
 
 
-g = {
+g: dict[str, list[str]] = {
     "s": ["a", "b"],
     "a": [],
     "b": ["c"],
