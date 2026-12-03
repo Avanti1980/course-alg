@@ -67,7 +67,7 @@
 <hr>
 <p>给定带权有向图<span class="mathjax-exps">$\gc = (\vc, \ec)$</span>，其中<span class="mathjax-exps">$\vc$</span>为点集、<span class="mathjax-exps">$\ec$</span>为边集</p>
 <p>边上的权重由函数<span class="mathjax-exps">$w: \ec \mapsto \rb$</span>给出，允许权重为负，但没有负环</p>
-<p>全结点对最短路径问题 (<span class="blue">a</span>ll-<span class="blue">p</span>airs <span class="blue">s</span>hortest <span class="blue">p</span>ath, APSP)：对任意一对点<span class="mathjax-exps">$u,v \in \vc$</span>，求<span class="mathjax-exps">$u$</span>到<span class="mathjax-exps">$v$</span>的最短路径</p>
+<p>全结点对最短路径 (<span class="blue">a</span>ll-<span class="blue">p</span>airs <span class="blue">s</span>hortest <span class="blue">p</span>ath, APSP) 问题：对任意一对点<span class="mathjax-exps">$u,v \in \vc$</span>，求<span class="mathjax-exps">$u$</span>到<span class="mathjax-exps">$v$</span>的最短路径</p>
 </section><section vertical="true" data-notes="" lineno="55" class="slide " data-source-line="55" data-h="0" data-v="2"><h5 id="问题描述-1">问题描述 </h5>
 <hr>
 <p>对 APSP 问题，采用矩阵更方便，设<span class="mathjax-exps">$n = |\vc|$</span>，点记为<span class="mathjax-exps">$1, 2, \ldots, n$</span>，邻接矩阵<span class="mathjax-exps">$\Wv = [w_{ij}]_{1 \le i,j \le n}$</span>，其中</p>
@@ -93,7 +93,7 @@
 <p><span class="mathjax-exps">$d_v^{(k)}$</span>：从<span class="mathjax-exps">$s$</span>到<span class="mathjax-exps">$v$</span>经过不超过<span class="mathjax-exps">$k$</span>条边的最短路径的长度</p>
 <p>
 \begin{align}
-    d_v^{(k)} = \begin{cases} \infty, &amp; k = 0 \\ \min \{ d_v^{(k-1)}, ~ \min_{u \ne v} \{ d_u^{(k-1)} + w(u,v) \} \}, &amp; k \ge 1 \end{cases}
+    d_v^{(k)} = \begin{cases} \infty, &amp; k = 0 \\ \min \{ d_v^{(k-1)}, ~ \min_{u \ne v} \{ d_u^{(k-1)} + w_{uv} \} \}, &amp; k \ge 1 \end{cases}
 \end{align}
 </p>
 <div class="top2"></div>
@@ -124,8 +124,8 @@
                         p<span class="token punctuation">[</span>i<span class="token punctuation">,</span> j<span class="token punctuation">]</span> <span class="token operator">=</span> k <span class="token operator">+</span> <span class="token number">1</span>  <span class="token comment"># 更新前驱</span>
     <span class="token keyword keyword-return">return</span> l<span class="token punctuation">,</span> p
 <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></pre>
-<p>四重 for 循环时间复杂度<span class="mathjax-exps">$\Theta(n^4)$</span>，二维表格空间复杂度<span class="mathjax-exps">$\Theta(n^2)$</span></p>
-<p>若图用邻接表表示，内部二重 for 循环可改为对边的遍历</p>
+<p>四重循环时间复杂度<span class="mathjax-exps">$\Theta(n^4)$</span>，二维表格空间复杂度<span class="mathjax-exps">$\Theta(n^2)$</span></p>
+<p>若图用邻接表表示，内部二重循环可改为对边的遍历</p>
 </section></section><section><section data-transition="convex-in none" data-notes="" lineno="126" class="slide " data-source-line="126" data-h="2" data-v="0"><h5 id="动态规划-例子">动态规划 例子 </h5>
 <hr>
 <p>
@@ -321,7 +321,7 @@
         <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span>p<span class="token punctuation">)</span>
     <span class="token keyword keyword-return">return</span> d<span class="token punctuation">,</span> p
 <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></pre>
-<p>三重 for 循环时间复杂度<span class="mathjax-exps">$\Theta(n^3)$</span>，二维表格空间复杂度<span class="mathjax-exps">$\Theta(n^2)$</span></p>
+<p>三重循环时间复杂度<span class="mathjax-exps">$\Theta(n^3)$</span>，二维表格空间复杂度<span class="mathjax-exps">$\Theta(n^2)$</span></p>
 </section></section><section><section data-transition="convex-in none" data-notes="" lineno="341" class="slide " data-source-line="341" data-h="5" data-v="0"><h5 id="floyd-warshall-例子">Floyd-Warshall 例子 </h5>
 <hr>
 <p>
@@ -503,7 +503,7 @@
 
 <div aria-hidden="true" class="line-highlight" data-range="10" data-start="10">
 </div></div></pre>
-<p>三重 for 循环时间复杂度<span class="mathjax-exps">$\Theta(n^3)$</span>，二维表格空间复杂度<span class="mathjax-exps">$\Theta(n^2)$</span></p>
+<p>三重循环时间复杂度<span class="mathjax-exps">$\Theta(n^3)$</span>，二维表格空间复杂度<span class="mathjax-exps">$\Theta(n^2)$</span></p>
 </section><section vertical="true" data-notes="" lineno="556" class="slide " data-source-line="556" data-h="6" data-v="2"><h5 id="传递闭包-例子">传递闭包 例子 </h5>
 <hr>
 <p>
@@ -789,13 +789,7 @@ D <span class="token operator">=</span> <span class="token builtin">dict</span><
 
 <div aria-hidden="true" class="line-highlight" data-range="25" data-start="25">
 </div></div></pre>
-</section></section><section data-notes="" lineno="702" class="slide " data-source-line="702" data-h="9" data-v="0"><h5 id="作业">作业 </h5>
-<hr>
-<p>算法导论 3<sup>rd</sup></p>
-<p>计算题：24.1-1、24.4-1、25.2-1</p>
-<p>设计、证明题：24.1-3、24-3、25.2-7</p>
-<p>思考题：25.2-6</p>
-</section>
+</section></section>
       </div>
     </div>
     

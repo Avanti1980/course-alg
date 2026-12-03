@@ -33,7 +33,7 @@ def dijkstra_no_negative(
             dv = du + w
             if v not in S and dist[v] > dv:  # 可以松弛
                 if verbose:
-                    print(f"  松弛边({u},{v}): {dist[v]} -> {dv}, 边({v},{dv})入堆")
+                    print(f"  松弛边({u},{v}), d[{v}]: {dist[v]} -> {dv}, 边({v},{dv})入堆")
                 dist[v], pred[v] = dv, u
                 heapq.heappush(h, (dv, v))  # 入堆
     return dist, pred

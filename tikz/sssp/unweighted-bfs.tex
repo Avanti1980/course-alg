@@ -1,0 +1,222 @@
+\documentclass[tikz]{standalone}
+\usepackage{avanti-tikz4slides}
+
+\tikzset{font=\large}
+\tikzset{base/.style={smooth, very thick, SolarizedBase01}}
+\tikzset{arrow/.style={->, -{Stealth[scale=1.0]}, base}}
+\tikzset{arrow2/.style={->, -{Stealth[scale=1.0]}, base, ultra thick, SolarizedBlue}}
+\tikzset{point/.style={circle, minimum height=0.8cm, base, draw=SolarizedBase01}}
+
+\begin{document}
+
+%    a     e
+%   / \   /|
+%  /   \ / |
+% s     c  |
+%  \   / \ |
+%   \ /   \|
+%    b-----d
+
+\begin{tikzpicture}
+
+    \pgfmathsetmacro{\d}{1.5};
+
+    \node [point] (s) at (0,0) {$s$};
+    \path (s) ++(\d,\d)  node[point] (a) {$a$};
+    \path (s) ++(\d,-\d) node[point] (b) {$b$};
+    \path (s) ++(2*\d,0) node[point] (c) {$c$};
+    \path (c) ++(\d,\d)  node[point] (e) {$e$};
+    \path (c) ++(\d,-\d) node[point] (d) {$d$};
+
+    \draw [arrow] (s) -- (a);
+    \draw [arrow] (s) -- (b);
+    \draw [arrow] (b) -- (c);
+    \draw [arrow] (c) -- (a);
+    \draw [arrow] (c) -- (d);
+    \draw [arrow] (d) -- (b);
+    \draw [arrow] (e) -- (c);
+    \draw [arrow] (e) -- (d);
+
+\end{tikzpicture}
+
+\begin{tikzpicture}
+
+    \pgfmathsetmacro{\d}{1.5};
+    \pgfmathsetmacro{\x}{6};
+    \pgfmathsetmacro{\y}{6};
+
+    % 1
+    \node [point] (s1) at (0,0) {$0$};
+    \path (s1) ++(\d,\d)  node[point] (a1) {$\infty$};
+    \path (s1) ++(\d,-\d) node[point] (b1) {$\infty$};
+    \path (s1) ++(2*\d,0) node[point] (c1) {$\infty$};
+    \path (c1) ++(\d,\d)  node[point] (e1) {$\infty$};
+    \path (c1) ++(\d,-\d) node[point] (d1) {$\infty$};
+    \path (s1) ++(0,+0.45*\d) node[] () {$s$};
+    \path (a1) ++(0,+0.45*\d) node[] () {$a$};
+    \path (c1) ++(0,+0.45*\d) node[] () {$c$};
+    \path (e1) ++(0,+0.45*\d) node[] () {$e$};
+    \path (b1) ++(0,-0.45*\d) node[] () {$b$};
+    \path (d1) ++(0,-0.45*\d) node[] () {$d$};
+    \path (c1) ++(0,1.8*\d) node[] (q1) {$q = [s]$};
+
+    \draw [arrow] (s1) -- (a1);
+    \draw [arrow] (s1) -- (b1);
+    \draw [arrow] (b1) -- (c1);
+    \draw [arrow] (c1) -- (a1);
+    \draw [arrow] (c1) -- (d1);
+    \draw [arrow] (d1) -- (b1);
+    \draw [arrow] (e1) -- (c1);
+    \draw [arrow] (e1) -- (d1);
+
+    % 2
+    \node [point] (s2) at (\x,0) {$0$};
+    \path (s2) ++(\d,\d)  node[point] (a2) {$1$};
+    \path (s2) ++(\d,-\d) node[point] (b2) {$1$};
+    \path (s2) ++(2*\d,0) node[point] (c2) {$\infty$};
+    \path (c2) ++(\d,\d)  node[point] (e2) {$\infty$};
+    \path (c2) ++(\d,-\d) node[point] (d2) {$\infty$};
+    \path (s2) ++(0,+0.45*\d) node[] () {$s$};
+    \path (a2) ++(0,+0.45*\d) node[] () {$a$};
+    \path (c2) ++(0,+0.45*\d) node[] () {$c$};
+    \path (e2) ++(0,+0.45*\d) node[] () {$e$};
+    \path (b2) ++(0,-0.45*\d) node[] () {$b$};
+    \path (d2) ++(0,-0.45*\d) node[] () {$d$};
+    \path (c2) ++(0,1.8*\d) node[] (q2) {$q = [a,b]$};
+
+    \draw [arrow2] (s2) -- (a2);
+    \draw [arrow2] (s2) -- (b2);
+    \draw [arrow] (b2) -- (c2);
+    \draw [arrow] (c2) -- (a2);
+    \draw [arrow] (c2) -- (d2);
+    \draw [arrow] (d2) -- (b2);
+    \draw [arrow] (e2) -- (c2);
+    \draw [arrow] (e2) -- (d2);
+
+    % 3
+    \node [point] (s3) at (2*\x,0) {$0$};
+    \path (s3) ++(\d,\d)  node[point] (a3) {$1$};
+    \path (s3) ++(\d,-\d) node[point] (b3) {$1$};
+    \path (s3) ++(2*\d,0) node[point] (c3) {$\infty$};
+    \path (c3) ++(\d,\d)  node[point] (e3) {$\infty$};
+    \path (c3) ++(\d,-\d) node[point] (d3) {$\infty$};
+    \path (s3) ++(0,+0.45*\d) node[] () {$s$};
+    \path (a3) ++(0,+0.45*\d) node[] () {$a$};
+    \path (c3) ++(0,+0.45*\d) node[] () {$c$};
+    \path (e3) ++(0,+0.45*\d) node[] () {$e$};
+    \path (b3) ++(0,-0.45*\d) node[] () {$b$};
+    \path (d3) ++(0,-0.45*\d) node[] () {$d$};
+    \path (c3) ++(0,1.8*\d) node[] (q3) {$q = [b]$};
+
+    \draw [arrow2] (s3) -- (a3);
+    \draw [arrow2] (s3) -- (b3);
+    \draw [arrow] (b3) -- (c3);
+    \draw [arrow] (c3) -- (a3);
+    \draw [arrow] (c3) -- (d3);
+    \draw [arrow] (d3) -- (b3);
+    \draw [arrow] (e3) -- (c3);
+    \draw [arrow] (e3) -- (d3);
+
+    % 4
+    \node [point] (s4) at (0,-\y) {$0$};
+    \path (s4) ++(\d,\d)  node[point] (a4) {$1$};
+    \path (s4) ++(\d,-\d) node[point] (b4) {$1$};
+    \path (s4) ++(2*\d,0) node[point] (c4) {$2$};
+    \path (c4) ++(\d,\d)  node[point] (e4) {$\infty$};
+    \path (c4) ++(\d,-\d) node[point] (d4) {$\infty$};
+    \path (s4) ++(0,+0.45*\d) node[] () {$s$};
+    \path (a4) ++(0,+0.45*\d) node[] () {$a$};
+    \path (c4) ++(0,+0.45*\d) node[] () {$c$};
+    \path (e4) ++(0,+0.45*\d) node[] () {$e$};
+    \path (b4) ++(0,-0.45*\d) node[] () {$b$};
+    \path (d4) ++(0,-0.45*\d) node[] () {$d$};
+    \path (c4) ++(0,1.8*\d) node[] (q4) {$q = [c]$};
+
+    \draw [arrow2] (s4) -- (a4);
+    \draw [arrow2] (s4) -- (b4);
+    \draw [arrow2] (b4) -- (c4);
+    \draw [arrow] (c4) -- (a4);
+    \draw [arrow] (c4) -- (d4);
+    \draw [arrow] (d4) -- (b4);
+    \draw [arrow] (e4) -- (c4);
+    \draw [arrow] (e4) -- (d4);
+
+    % 5
+    \node [point] (s5) at (\x,-\y) {$0$};
+    \path (s5) ++(\d,\d)  node[point] (a5) {$1$};
+    \path (s5) ++(\d,-\d) node[point] (b5) {$1$};
+    \path (s5) ++(2*\d,0) node[point] (c5) {$2$};
+    \path (c5) ++(\d,\d)  node[point] (e5) {$\infty$};
+    \path (c5) ++(\d,-\d) node[point] (d5) {$3$};
+    \path (s5) ++(0,+0.45*\d) node[] () {$s$};
+    \path (a5) ++(0,+0.45*\d) node[] () {$a$};
+    \path (c5) ++(0,+0.45*\d) node[] () {$c$};
+    \path (e5) ++(0,+0.45*\d) node[] () {$e$};
+    \path (b5) ++(0,-0.45*\d) node[] () {$b$};
+    \path (d5) ++(0,-0.45*\d) node[] () {$d$};
+    \path (c5) ++(0,1.8*\d) node[] (q5) {$q = [d]$};
+
+    \draw [arrow2] (s5) -- (a5);
+    \draw [arrow2] (s5) -- (b5);
+    \draw [arrow2] (b5) -- (c5);
+    \draw [arrow] (c5) -- (a5);
+    \draw [arrow2] (c5) -- (d5);
+    \draw [arrow] (d5) -- (b5);
+    \draw [arrow] (e5) -- (c5);
+    \draw [arrow] (e5) -- (d5);
+
+    % 6
+    \node [point] (s6) at (2*\x,-\y) {$0$};
+    \path (s6) ++(\d,\d)  node[point] (a6) {$1$};
+    \path (s6) ++(\d,-\d) node[point] (b6) {$1$};
+    \path (s6) ++(2*\d,0) node[point] (c6) {$2$};
+    \path (c6) ++(\d,\d)  node[point] (e6) {$\infty$};
+    \path (c6) ++(\d,-\d) node[point] (d6) {$3$};
+    \path (s6) ++(0,+0.45*\d) node[] () {$s$};
+    \path (a6) ++(0,+0.45*\d) node[] () {$a$};
+    \path (c6) ++(0,+0.45*\d) node[] () {$c$};
+    \path (e6) ++(0,+0.45*\d) node[] () {$e$};
+    \path (b6) ++(0,-0.45*\d) node[] () {$b$};
+    \path (d6) ++(0,-0.45*\d) node[] () {$d$};
+    \path (c6) ++(0,1.8*\d) node[] (q6) {$q = []$};
+
+    \draw [arrow2] (s6) -- (a6);
+    \draw [arrow2] (s6) -- (b6);
+    \draw [arrow2] (b6) -- (c6);
+    \draw [arrow] (c6) -- (a6);
+    \draw [arrow2] (c6) -- (d6);
+    \draw [arrow] (d6) -- (b6);
+    \draw [arrow] (e6) -- (c6);
+    \draw [arrow] (e6) -- (d6);
+
+\end{tikzpicture}
+
+\begin{tikzpicture}
+
+    \pgfmathsetmacro{\d}{1.5};
+
+    \node [point] (s) at (0,0) {$0$};
+    \path (s) ++(\d,\d)  node[point] (a) {$1$};
+    \path (s) ++(\d,-\d) node[point] (b) {$1$};
+    \path (s) ++(2*\d,0) node[point] (c) {$2$};
+    \path (c) ++(\d,\d)  node[point] (e) {$\infty$};
+    \path (c) ++(\d,-\d) node[point] (d) {$3$};
+    \path (s) ++(0,+0.45*\d) node[] () {$s$};
+    \path (a) ++(0,+0.45*\d) node[] () {$a$};
+    \path (c) ++(0,+0.45*\d) node[] () {$c$};
+    \path (e) ++(0,+0.45*\d) node[] () {$e$};
+    \path (b) ++(0,-0.45*\d) node[] () {$b$};
+    \path (d) ++(0,-0.45*\d) node[] () {$d$};
+
+    \draw [arrow2] (s) -- (a);
+    \draw [arrow2] (s) -- (b);
+    \draw [arrow2] (b) -- (c);
+    \draw [arrow]  (c) -- (a);
+    \draw [arrow2] (c) -- (d);
+    \draw [arrow]  (d) -- (b);
+    \draw [arrow]  (e) -- (c);
+    \draw [arrow]  (e) -- (d);
+
+\end{tikzpicture}
+
+\end{document}

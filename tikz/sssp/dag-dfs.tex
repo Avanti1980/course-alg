@@ -1,0 +1,318 @@
+\documentclass[tikz]{standalone}
+\usepackage{avanti-tikz4slides}
+
+\tikzset{font=\Large}
+\tikzset{base/.style={smooth, very thick, SolarizedBase01}}
+\tikzset{arrow/.style={->, -{Stealth[scale=1.0]}, base}}
+\tikzset{arrow2/.style={->, -{Stealth[scale=1.0]}, base, ultra thick, SolarizedBlue}}
+\tikzset{point/.style={circle, minimum height=0.8cm, base, draw=SolarizedBase01}}
+\tikzset{point2/.style={point, fill=SolarizedBase2}}
+\tikzset{point3/.style={point, fill=SolarizedBase1}}
+
+\begin{document}
+
+\def \nodes {s, a, b, c, d, e, f}
+
+\def \edges {{s/a/3}, {a/b/6}, {b/c/-2}, {d/e/1}, {e/f/1}}
+
+\def \edgess {{s/b/8}, {c/e/10}, {d/f/-3}}
+
+\begin{tikzpicture}
+
+    \pgfmathsetmacro{\d}{2.5};
+    \pgfmathsetmacro{\y}{5};
+
+    \foreach \name [count=\c] in \nodes {
+        \node [point] (\name) at (\c*\d, 0) {$\name$};
+    }
+
+    \foreach \u / \v / \w in \edges {
+        \draw [arrow] (\u) -- node [midway, draw=none, above=2pt] {$\w$} (\v);
+    }
+
+    \foreach \u / \v / \w in \edgess {
+        \draw [arrow] (\u) to[out=45, in=135] node [midway, draw=none, above=2pt] {$\w$} (\v);
+    }
+
+    \draw [arrow] (a) to[out=30, in=150] node [midway, draw=none, above=2pt] {$12$} (d);
+
+    \draw [arrow] (b) to[out=315, in=225] node [midway, draw=none, below=2pt] {$5$} (d);
+
+    \draw [arrow] (s) to[out=330, in=210] node [midway, draw=none, below=2pt] {$7$} (c);
+    \draw [arrow] (b) to[out=330, in=210] node [midway, draw=none, below=2pt] {$0$} (e);
+
+\end{tikzpicture}
+
+\def \edges {{s/a/3}, {a/b/6}, {b/c/-2}, {e/f/1}}
+
+\def \edgess {{s/b/8}, {d/f/-3}}
+
+\begin{tikzpicture}
+
+    \pgfmathsetmacro{\d}{2.5};
+    \pgfmathsetmacro{\y}{5};
+
+    \foreach \name [count=\c] in \nodes {
+        \node [point] (\name) at (\c*\d, -\y) {$\name$};
+    }
+
+    \foreach \u / \v / \w in \edges {
+        \draw [arrow2] (\u) -- node [midway, draw=none, above=2pt] {$\w$} (\v);
+    }
+    \draw [arrow] (d) -- node [midway, draw=none, above=2pt] {$1$} (e);
+
+    \foreach \u / \v / \w in \edgess {
+        \draw [arrow] (\u) to[out=45, in=135] node [midway, draw=none, above=2pt] {$\w$} (\v);
+    }
+    \draw [arrow2] (c) to[out=45, in=135] node [midway, draw=none, above=2pt] {$10$} (e);
+
+    \draw [arrow] (a) to[out=30, in=150] node [midway, draw=none, above=2pt] {$12$} (d);
+    \draw [arrow2] (b) to[out=315, in=225] node [midway, draw=none, below=2pt] {$5$} (d);
+    \draw [arrow] (s) to[out=330, in=210] node [midway, draw=none, below=2pt] {$7$} (c);
+    \draw [arrow] (b) to[out=330, in=210] node [midway, draw=none, below=2pt] {$0$} (e);
+
+\end{tikzpicture}
+
+
+\begin{tikzpicture}
+
+    \pgfmathsetmacro{\d}{2.5};
+    \pgfmathsetmacro{\x}{17};
+    \pgfmathsetmacro{\y}{4.5};
+
+    % 1
+    \foreach \name [count=\c] in \nodes {
+        \ifnum\c=1
+            \node [point] (\name) at (\c*\d, 0) {$0$};
+        \else
+            \node [point] (\name) at (\c*\d, 0) {$\infty$};
+        \fi
+        \path (\name) ++(0,0.3*\d) node[] () {$\name$};
+    }
+
+    \draw [arrow] (s) -- node [midway, draw=none, above=2pt] {$3$} (a);
+    \draw [arrow] (a) -- node [midway, draw=none, above=2pt] {$6$} (b);
+    \draw [arrow] (b) -- node [midway, draw=none, above=2pt] {$-2$} (c);
+    \draw [arrow] (d) -- node [midway, draw=none, above=2pt] {$1$} (e);
+    \draw [arrow] (e) -- node [midway, draw=none, above=2pt] {$1$} (f);
+    \draw [arrow] (s) to[out=45, in=135] node [midway, draw=none, above=2pt] {$8$} (b);
+    \draw [arrow] (c) to[out=45, in=135] node [midway, draw=none, above=2pt] {$10$} (e);
+    \draw [arrow] (d) to[out=45, in=135] node [midway, draw=none, above=2pt] {$-3$} (f);
+    \draw [arrow] (a) to[out=30, in=150] node [midway, draw=none, above=2pt] {$12$} (d);
+    \draw [arrow] (b) to[out=315, in=225] node [midway, draw=none, below=2pt] {$5$} (d);
+    \draw [arrow] (s) to[out=330, in=210] node [midway, draw=none, below=2pt] {$7$} (c);
+    \draw [arrow] (b) to[out=330, in=210] node [midway, draw=none, below=2pt] {$0$} (e);
+
+    % 2
+    \node [point2] (s) at (1*\d+\x, 0) {$0$};
+    \node [point] (a) at (2*\d+\x, 0) {$3$};
+    \node [point] (b) at (3*\d+\x, 0) {$8$};
+    \node [point] (c) at (4*\d+\x, 0) {$7$};
+    \node [point] (d) at (5*\d+\x, 0) {$\infty$};
+    \node [point] (e) at (6*\d+\x, 0) {$\infty$};
+    \node [point] (f) at (7*\d+\x, 0) {$\infty$};
+
+    \foreach \name [count=\c] in \nodes {
+        \ifnum\c=1
+            \path (\name) ++(0,0.3*\d) node[] () {$\boxed{\name}$};
+        \else
+            \path (\name) ++(0,0.3*\d) node[] () {$\name$};
+        \fi
+    }
+
+    \draw [arrow2] (s) -- node [midway, draw=none, above=2pt] {$3$} (a);
+    \draw [arrow] (a) -- node [midway, draw=none, above=2pt] {$6$} (b);
+    \draw [arrow] (b) -- node [midway, draw=none, above=2pt] {$-2$} (c);
+    \draw [arrow] (d) -- node [midway, draw=none, above=2pt] {$1$} (e);
+    \draw [arrow] (e) -- node [midway, draw=none, above=2pt] {$1$} (f);
+    \draw [arrow2] (s) to[out=45, in=135] node [midway, draw=none, above=2pt] {$8$} (b);
+    \draw [arrow] (c) to[out=45, in=135] node [midway, draw=none, above=2pt] {$10$} (e);
+    \draw [arrow] (d) to[out=45, in=135] node [midway, draw=none, above=2pt] {$-3$} (f);
+    \draw [arrow] (a) to[out=30, in=150] node [midway, draw=none, above=2pt] {$12$} (d);
+    \draw [arrow] (b) to[out=315, in=225] node [midway, draw=none, below=2pt] {$5$} (d);
+    \draw [arrow2] (s) to[out=330, in=210] node [midway, draw=none, below=2pt] {$7$} (c);
+    \draw [arrow] (b) to[out=330, in=210] node [midway, draw=none, below=2pt] {$0$} (e);
+
+    % 3
+    \node [point3] (s) at (1*\d, -\y) {$0$};
+    \node [point2] (a) at (2*\d, -\y) {$3$};
+    \node [point] (b) at (3*\d, -\y) {$8$};
+    \node [point] (c) at (4*\d, -\y) {$7$};
+    \node [point] (d) at (5*\d, -\y) {$15$};
+    \node [point] (e) at (6*\d, -\y) {$\infty$};
+    \node [point] (f) at (7*\d, -\y) {$\infty$};
+
+    \foreach \name [count=\c] in \nodes {
+        \ifnum\c=2
+            \path (\name) ++(0,0.3*\d) node[] () {$\boxed{\name}$};
+        \else
+            \path (\name) ++(0,0.3*\d) node[] () {$\name$};
+        \fi
+    }
+
+    \draw [arrow2] (s) -- node [midway, draw=none, above=2pt] {$3$} (a);
+    \draw [arrow] (a) -- node [midway, draw=none, above=2pt] {$6$} (b);
+    \draw [arrow] (b) -- node [midway, draw=none, above=2pt] {$-2$} (c);
+    \draw [arrow] (d) -- node [midway, draw=none, above=2pt] {$1$} (e);
+    \draw [arrow] (e) -- node [midway, draw=none, above=2pt] {$1$} (f);
+    \draw [arrow2] (s) to[out=45, in=135] node [midway, draw=none, above=2pt] {$8$} (b);
+    \draw [arrow] (c) to[out=45, in=135] node [midway, draw=none, above=2pt] {$10$} (e);
+    \draw [arrow] (d) to[out=45, in=135] node [midway, draw=none, above=2pt] {$-3$} (f);
+    \draw [arrow2] (a) to[out=30, in=150] node [midway, draw=none, above=2pt] {$12$} (d);
+    \draw [arrow] (b) to[out=315, in=225] node [midway, draw=none, below=2pt] {$5$} (d);
+    \draw [arrow2] (s) to[out=330, in=210] node [midway, draw=none, below=2pt] {$7$} (c);
+    \draw [arrow] (b) to[out=330, in=210] node [midway, draw=none, below=2pt] {$0$} (e);
+
+    % 4
+    \node [point3] (s) at (1*\d+\x, -\y) {$0$};
+    \node [point3] (a) at (2*\d+\x, -\y) {$3$};
+    \node [point2] (b) at (3*\d+\x, -\y) {$8$};
+    \node [point] (c) at (4*\d+\x, -\y) {$6$};
+    \node [point] (d) at (5*\d+\x, -\y) {$13$};
+    \node [point] (e) at (6*\d+\x, -\y) {$8$};
+    \node [point] (f) at (7*\d+\x, -\y) {$\infty$};
+
+    \foreach \name [count=\c] in \nodes {
+        \ifnum\c=3
+            \path (\name) ++(0,0.3*\d) node[] () {$\boxed{\name}$};
+        \else
+            \path (\name) ++(0,0.3*\d) node[] () {$\name$};
+        \fi
+    }
+
+    \draw [arrow2] (s) -- node [midway, draw=none, above=2pt] {$3$} (a);
+    \draw [arrow] (a) -- node [midway, draw=none, above=2pt] {$6$} (b);
+    \draw [arrow2] (b) -- node [midway, draw=none, above=2pt] {$-2$} (c);
+    \draw [arrow] (d) -- node [midway, draw=none, above=2pt] {$1$} (e);
+    \draw [arrow] (e) -- node [midway, draw=none, above=2pt] {$1$} (f);
+    \draw [arrow2] (s) to[out=45, in=135] node [midway, draw=none, above=2pt] {$8$} (b);
+    \draw [arrow] (c) to[out=45, in=135] node [midway, draw=none, above=2pt] {$10$} (e);
+    \draw [arrow] (d) to[out=45, in=135] node [midway, draw=none, above=2pt] {$-3$} (f);
+    \draw [arrow] (a) to[out=30, in=150] node [midway, draw=none, above=2pt] {$12$} (d);
+    \draw [arrow2] (b) to[out=315, in=225] node [midway, draw=none, below=2pt] {$5$} (d);
+    \draw [arrow] (s) to[out=330, in=210] node [midway, draw=none, below=2pt] {$7$} (c);
+    \draw [arrow2] (b) to[out=330, in=210] node [midway, draw=none, below=2pt] {$0$} (e);
+
+    % 5
+    \node [point3] (s) at (1*\d, -2*\y) {$0$};
+    \node [point3] (a) at (2*\d, -2*\y) {$3$};
+    \node [point3] (b) at (3*\d, -2*\y) {$8$};
+    \node [point] (c) at (4*\d, -2*\y) {$6$};
+    \node [point2] (d) at (5*\d, -2*\y) {$13$};
+    \node [point] (e) at (6*\d, -2*\y) {$8$};
+    \node [point] (f) at (7*\d, -2*\y) {$10$};
+
+    \foreach \name [count=\c] in \nodes {
+        \ifnum\c=5
+            \path (\name) ++(0,0.3*\d) node[] () {$\boxed{\name}$};
+        \else
+            \path (\name) ++(0,0.3*\d) node[] () {$\name$};
+        \fi
+    }
+
+    \draw [arrow2] (s) -- node [midway, draw=none, above=2pt] {$3$} (a);
+    \draw [arrow] (a) -- node [midway, draw=none, above=2pt] {$6$} (b);
+    \draw [arrow2] (b) -- node [midway, draw=none, above=2pt] {$-2$} (c);
+    \draw [arrow] (d) -- node [midway, draw=none, above=2pt] {$1$} (e);
+    \draw [arrow] (e) -- node [midway, draw=none, above=2pt] {$1$} (f);
+    \draw [arrow2] (s) to[out=45, in=135] node [midway, draw=none, above=2pt] {$8$} (b);
+    \draw [arrow] (c) to[out=45, in=135] node [midway, draw=none, above=2pt] {$10$} (e);
+    \draw [arrow2] (d) to[out=45, in=135] node [midway, draw=none, above=2pt] {$-3$} (f);
+    \draw [arrow] (a) to[out=30, in=150] node [midway, draw=none, above=2pt] {$12$} (d);
+    \draw [arrow2] (b) to[out=315, in=225] node [midway, draw=none, below=2pt] {$5$} (d);
+    \draw [arrow] (s) to[out=330, in=210] node [midway, draw=none, below=2pt] {$7$} (c);
+    \draw [arrow2] (b) to[out=330, in=210] node [midway, draw=none, below=2pt] {$0$} (e);
+
+    % 6
+    \node [point3] (s) at (1*\d+\x, -2*\y) {$0$};
+    \node [point3] (a) at (2*\d+\x, -2*\y) {$3$};
+    \node [point3] (b) at (3*\d+\x, -2*\y) {$8$};
+    \node [point2] (c) at (4*\d+\x, -2*\y) {$6$};
+    \node [point3] (d) at (5*\d+\x, -2*\y) {$13$};
+    \node [point] (e) at (6*\d+\x, -2*\y) {$8$};
+    \node [point] (f) at (7*\d+\x, -2*\y) {$10$};
+
+    \foreach \name [count=\c] in \nodes {
+        \ifnum\c=4
+            \path (\name) ++(0,0.3*\d) node[] () {$\boxed{\name}$};
+        \else
+            \path (\name) ++(0,0.3*\d) node[] () {$\name$};
+        \fi
+    }
+
+    \draw [arrow2] (s) -- node [midway, draw=none, above=2pt] {$3$} (a);
+    \draw [arrow] (a) -- node [midway, draw=none, above=2pt] {$6$} (b);
+    \draw [arrow2] (b) -- node [midway, draw=none, above=2pt] {$-2$} (c);
+    \draw [arrow] (d) -- node [midway, draw=none, above=2pt] {$1$} (e);
+    \draw [arrow] (e) -- node [midway, draw=none, above=2pt] {$1$} (f);
+    \draw [arrow2] (s) to[out=45, in=135] node [midway, draw=none, above=2pt] {$8$} (b);
+    \draw [arrow] (c) to[out=45, in=135] node [midway, draw=none, above=2pt] {$10$} (e);
+    \draw [arrow2] (d) to[out=45, in=135] node [midway, draw=none, above=2pt] {$-3$} (f);
+    \draw [arrow] (a) to[out=30, in=150] node [midway, draw=none, above=2pt] {$12$} (d);
+    \draw [arrow2] (b) to[out=315, in=225] node [midway, draw=none, below=2pt] {$5$} (d);
+    \draw [arrow] (s) to[out=330, in=210] node [midway, draw=none, below=2pt] {$7$} (c);
+    \draw [arrow2] (b) to[out=330, in=210] node [midway, draw=none, below=2pt] {$0$} (e);
+
+    % 7
+    \node [point3] (s) at (1*\d, -3*\y) {$0$};
+    \node [point3] (a) at (2*\d, -3*\y) {$3$};
+    \node [point3] (b) at (3*\d, -3*\y) {$8$};
+    \node [point3] (c) at (4*\d, -3*\y) {$6$};
+    \node [point3] (d) at (5*\d, -3*\y) {$13$};
+    \node [point2] (e) at (6*\d, -3*\y) {$8$};
+    \node [point] (f) at (7*\d, -3*\y) {$9$};
+
+    \foreach \name [count=\c] in \nodes {
+        \ifnum\c=6
+            \path (\name) ++(0,0.3*\d) node[] () {$\boxed{\name}$};
+        \else
+            \path (\name) ++(0,0.3*\d) node[] () {$\name$};
+        \fi
+    }
+
+    \draw [arrow2] (s) -- node [midway, draw=none, above=2pt] {$3$} (a);
+    \draw [arrow] (a) -- node [midway, draw=none, above=2pt] {$6$} (b);
+    \draw [arrow2] (b) -- node [midway, draw=none, above=2pt] {$-2$} (c);
+    \draw [arrow] (d) -- node [midway, draw=none, above=2pt] {$1$} (e);
+    \draw [arrow2] (e) -- node [midway, draw=none, above=2pt] {$1$} (f);
+    \draw [arrow2] (s) to[out=45, in=135] node [midway, draw=none, above=2pt] {$8$} (b);
+    \draw [arrow] (c) to[out=45, in=135] node [midway, draw=none, above=2pt] {$10$} (e);
+    \draw [arrow] (d) to[out=45, in=135] node [midway, draw=none, above=2pt] {$-3$} (f);
+    \draw [arrow] (a) to[out=30, in=150] node [midway, draw=none, above=2pt] {$12$} (d);
+    \draw [arrow2] (b) to[out=315, in=225] node [midway, draw=none, below=2pt] {$5$} (d);
+    \draw [arrow] (s) to[out=330, in=210] node [midway, draw=none, below=2pt] {$7$} (c);
+    \draw [arrow2] (b) to[out=330, in=210] node [midway, draw=none, below=2pt] {$0$} (e);
+
+    % 8
+    \node [point3] (s) at (1*\d+\x, -3*\y) {$0$};
+    \node [point3] (a) at (2*\d+\x, -3*\y) {$3$};
+    \node [point3] (b) at (3*\d+\x, -3*\y) {$8$};
+    \node [point3] (c) at (4*\d+\x, -3*\y) {$6$};
+    \node [point3] (d) at (5*\d+\x, -3*\y) {$13$};
+    \node [point3] (e) at (6*\d+\x, -3*\y) {$8$};
+    \node [point2] (f) at (7*\d+\x, -3*\y) {$9$};
+
+    \foreach \name [count=\c] in \nodes {
+        \ifnum\c=7
+            \path (\name) ++(0,0.3*\d) node[] () {$\boxed{\name}$};
+        \else
+            \path (\name) ++(0,0.3*\d) node[] () {$\name$};
+        \fi
+    }
+
+    \draw [arrow2] (s) -- node [midway, draw=none, above=2pt] {$3$} (a);
+    \draw [arrow] (a) -- node [midway, draw=none, above=2pt] {$6$} (b);
+    \draw [arrow2] (b) -- node [midway, draw=none, above=2pt] {$-2$} (c);
+    \draw [arrow] (d) -- node [midway, draw=none, above=2pt] {$1$} (e);
+    \draw [arrow2] (e) -- node [midway, draw=none, above=2pt] {$1$} (f);
+    \draw [arrow2] (s) to[out=45, in=135] node [midway, draw=none, above=2pt] {$8$} (b);
+    \draw [arrow] (c) to[out=45, in=135] node [midway, draw=none, above=2pt] {$10$} (e);
+    \draw [arrow] (d) to[out=45, in=135] node [midway, draw=none, above=2pt] {$-3$} (f);
+    \draw [arrow] (a) to[out=30, in=150] node [midway, draw=none, above=2pt] {$12$} (d);
+    \draw [arrow2] (b) to[out=315, in=225] node [midway, draw=none, below=2pt] {$5$} (d);
+    \draw [arrow] (s) to[out=330, in=210] node [midway, draw=none, below=2pt] {$7$} (c);
+    \draw [arrow2] (b) to[out=330, in=210] node [midway, draw=none, below=2pt] {$0$} (e);
+
+\end{tikzpicture}
+
+\end{document}

@@ -1,7 +1,10 @@
 import numpy as np
 
+INF = float("inf")
 
-def init_p():  # 初始化前驱矩阵
+
+def init_p(w: np.ndarray) -> np.ndarray:  # 初始化前驱矩阵
+    n = w.shape[0]
     p = np.full((n, n), None)
     for i in range(n):
         for j in range(n):
@@ -10,9 +13,10 @@ def init_p():  # 初始化前驱矩阵
     return p
 
 
-def sp_all_dp():
+def sp_all_dp(w: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    n = w.shape[0]
     l = np.array(w, copy=True)
-    p = init_p()  # 初始化前驱矩阵
+    p = init_p(w)  # 初始化前驱矩阵
     for _ in range(n - 2):
         ll = np.array(l, copy=True)
         for i in range(n):
@@ -24,9 +28,10 @@ def sp_all_dp():
     return l, p
 
 
-def sp_all_dp_plus():
+def sp_all_dp_plus(w: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    n = w.shape[0]
     l = np.array(w, copy=True)
-    p = init_p()  # 初始化前驱矩阵
+    p = init_p(w)  # 初始化前驱矩阵
     m = 1
     while m < n - 1:
         ll = np.array(l, copy=True)
@@ -40,9 +45,10 @@ def sp_all_dp_plus():
     return l, p
 
 
-def floyd_warshall():
+def floyd_warshall(w: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    n = w.shape[0]
     d = np.array(w, copy=True)
-    p = init_p()  # 初始化前驱矩阵
+    p = init_p(w)  # 初始化前驱矩阵
     for k in range(n):
         dd = np.array(d, copy=True)
         for i in range(n):
@@ -56,18 +62,15 @@ def floyd_warshall():
 
 
 # 邻接矩阵
-I = float("inf")
 w = np.array(
     [
-        [0, 3, 8, I, -4],
-        [I, 0, I, 1, 7],
-        [I, 4, 0, I, I],
-        [2, I, -5, 0, I],
-        [I, I, I, 6, 0],
+        [0, 3, 8, INF, -4],
+        [INF, 0, INF, 1, 7],
+        [INF, 4, 0, INF, INF],
+        [2, INF, -5, 0, INF],
+        [INF, INF, INF, 6, 0],
     ]
 )
-n = len(w)
-
-print(sp_all_dp())
-print(sp_all_dp_plus())
-print(floyd_warshall())
+print(sp_all_dp(w))
+print(sp_all_dp_plus(w))
+print(floyd_warshall(w))
