@@ -1,12 +1,15 @@
 import numpy as np
 
+INF = float("inf")
 
-def transitive_closure():
-    t = np.zeros((n, n), dtype="int")
+
+def transitive_closure(w: np.ndarray[float]) -> np.ndarray[bool]:
+    n = w.shape[0]
+    t = np.zeros((n, n), dtype=np.bool)
     for i in range(n):
         for j in range(n):
             if i == j or w[i, j] == 1:
-                t[i, j] = 1
+                t[i, j] = True
     for k in range(n):
         for i in range(n):
             for j in range(n):
@@ -15,13 +18,13 @@ def transitive_closure():
 
 
 # 邻接矩阵
-w = np.array(
+w: np.ndarray[float] = np.array(
     [
-        [0, float("inf"), float("inf"), float("inf")],
-        [float("inf"), 0, 1, 1],
-        [float("inf"), 1, 0, float("inf")],
-        [1, float("inf"), 1, 0],
-    ]
+        [0, INF, INF, INF],
+        [INF, 0, 1, 1],
+        [INF, 1, 0, INF],
+        [1, INF, 1, 0],
+    ],
+    dtype=float,
 )
-n = len(w)
-print(transitive_closure())
+print(transitive_closure(w))
