@@ -26,10 +26,8 @@ presentation:
 
 <!-- slide vertical=true data-notes="" -->
 
-##### 实现 例子
+##### 4-皇后问题初试
 
 ---
 
-@import "../codes/sp/johnson.py" {line_begin=45 line_end=97 .line-numbers .bottom2}
-
-<img src="../tikz/apsp/sp-all-1.svg" style="position:absolute;width:25%;top:10%;right:10%">
+<img src="../dot/four-queen/four-queen.svg" class="center top-8">
