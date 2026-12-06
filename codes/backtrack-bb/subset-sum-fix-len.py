@@ -5,7 +5,7 @@ def subset_sum(w: list[int], M: int, verbose: bool = True) -> list[tuple[int]]:
     sol: list[tuple[int]] = []
 
     def backtrack(i: int, s: int, left: int) -> None:
-        """待选数下标 已选数之和 剩余数之和"""
+        """待选数索引 已选数之和 剩余数之和"""
         if verbose:
             print(f"({i + 1}, {s}, {left})")
         if s == M:  # 找到一个解

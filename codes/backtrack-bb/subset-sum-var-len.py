@@ -1,7 +1,7 @@
 def subset_sum(w: list[int], M: int, verbose: bool = True) -> list[tuple[int]]:
     """子集和数 变长元组"""
     n: int = len(w)  # 数的个数
-    x: list[int] = []  # 当前选中的元素下标
+    x: list[int] = []  # 当前选中的数的索引
     sol: list[tuple[int]] = []
 
     suffix = [0] * (n + 1)  # 后缀和 suffix[i] = w[i] + ... + w[n-1]
@@ -9,7 +9,7 @@ def subset_sum(w: list[int], M: int, verbose: bool = True) -> list[tuple[int]]:
         suffix[i] = suffix[i + 1] + w[i]
 
     def backtrack(i: int, s: int, left: int) -> None:
-        """待选数下标 已选数之和 剩余数之和"""
+        """待选数最小索引 已选数之和 剩余数之和"""
         if verbose:
             print(f"({i + 1}, {s}, {left})")
         if s == M:  # 找到一个解
