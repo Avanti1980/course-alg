@@ -56,7 +56,7 @@ def dijkstra(
         step += 1
         du, u = heapq.heappop(h)  # 最小元出堆
         if du != dist[u]:
-            if verbose:
+            if verbose:  # python的heapq不支持decrease-key操作 需结合懒惰删除
                 print(f"第{step}轮: 边({u},{du})出堆, 过期值, 丢弃")
             continue
         if verbose:
