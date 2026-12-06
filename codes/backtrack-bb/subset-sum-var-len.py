@@ -1,36 +1,61 @@
-def subset_sum(i, s, left, x):
-    # i s left x = 待选数最小下标 已选数之和 剩余数之和 当前元组
-    print(i, s, left)
-    if i > n:
-        return
-    else:
+def subset_sum(w: list[int], M: int, verbose: bool = True) -> list[tuple[int]]:
+    """子集和数 变长元组"""
+    n: int = len(w)  # 数的个数
+    x: list[int] = []  # 当前选中的元素下标
+    sol: list[tuple[int]] = []
+
+    suffix = [0] * (n + 1)  # 后缀和 suffix[i] = w[i] + ... + w[n-1]
+    for i in range(n - 1, -1, -1):
+        suffix[i] = suffix[i + 1] + w[i]
+
+    def backtrack(i: int, s: int, left: int) -> None:
+        """待选数下标 已选数之和 剩余数之和"""
+        if verbose:
+            print(f"({i + 1}, {s}, {left})")
+        if s == M:  # 找到一个解
+            sol.append(tuple(str(w[j]) for j in x))
+            return
+        if i == n or s + left < M:  # 剪枝
+            return
         for j in range(i, n):  # 依次尝试选择 w_i, w_i+1, ..., w_n
-            if s + w[j] == M:  # 若加上w[j]是一个解 输出
-                x.append(j)
-                print(x)
-                x.pop()
-            elif j < n - 1:  # 否则 若选择w[j]可满足限界条件 递归
-                if s + left >= M and s + w[j] + w[j + 1] <= M:
-                    x.append(j)
-                    left = 0
-                    for k in range(j + 1, n):
-                        left += w[k]
-                    subset_sum(j + 1, s + w[j], left, x)
-                    x.pop()
+            if s + w[j] > M:  # 剪枝
+                break
+            x.append(j)
+            backtrack(j + 1, s + w[j], suffix[j + 1])
+            x.pop()
+
+    backtrack(0, 0, sum(w))
+    return sol
 
 
-w, M = [0, 5, 10, 12, 13, 15, 18], 30
-n = len(w)
-x = []
-subset_sum(1, 0, sum(w), x)
+w, M = [5, 10, 12, 13, 15, 18], 30
+for c in subset_sum(w, M):
+    print(" + ".join(c) + f" = {M}")
 # ---------------------------
-# 1 0 73
-# 2 5 68
-# 3 15 58
-# [1, 2, 5]
-# 4 17 46
-# [1, 3, 4]
-# 3 10 58
-# 4 12 46
-# [3, 6]
-# 5 13 33
+# (1, 0, 73)
+# (2, 5, 68)
+# (3, 15, 58)
+# (4, 27, 46)
+# (5, 28, 33)
+# (6, 30, 18)
+# (4, 17, 46)
+# (5, 30, 33)
+# (5, 18, 33)
+# (6, 20, 18)
+# (7, 23, 0)
+# (3, 10, 58)
+# (4, 22, 46)
+# (5, 23, 33)
+# (6, 25, 18)
+# (7, 28, 0)
+# (4, 12, 46)
+# (5, 25, 33)
+# (6, 27, 18)
+# (7, 30, 0)
+# (5, 13, 33)
+# (6, 28, 18)
+# (6, 15, 18)
+# (7, 18, 0)
+# 5 + 10 + 15 = 30
+# 5 + 12 + 13 = 30
+# 12 + 18 = 30
