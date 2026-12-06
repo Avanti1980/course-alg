@@ -1,29 +1,22 @@
 digraph g {
-    bgcolor=transparent
-    rankdir=TB
-    graph [nodesep=0.5, ranksep=0.4]
-    node [shape=circle, fixedsize=true, width=0.28, color="#586e75", fontcolor="#b58900", fontsize=16, fontname="Ysabeau, LXGWSong"]
-    edge [arrowhead=vee, color="#586e75", fontcolor="#268bd2", fontsize=14, fontname="Ysabeau, LXGWSong" arrowsize=0.6]
-
-    1 -> 2 [label="1"]
-
-    2 -> 3 [label="2"]
-    2 -> 8 [label="3"]
-    2 -> 13 [label="4"]
-
-    8 -> 9 [label="2"]
-    8 -> 11 [label="4"]
-
-    13 -> 14 [label="2"]
-    14 -> 15 [label="3"]
-    13 -> 16 [label="3"]
-
-    1 -> 18 [label="2"]
-    18 -> 19 [label="1"]
-
-    18 -> 24 [label="3"]
-    18 -> 29 [label="4"]
-    29 -> 30 [label="1"]
-
-    30 -> 31 [label="3"]
+    bgcolor="transparent";
+    rankdir="TB";
+    graph [nodesep=0.5, ranksep=0.4];
+    node [shape="circle", fixedsize="true", width=0.28, color="#586e75", fontcolor="#b58900", fontsize=16, fontname="YsabeauText, FZFWZhuZiGuDianSLMC"];
+    edge [arrowhead="vee", color="#586e75", fontcolor="#268bd2", fontsize=14, fontname="YsabeauText, FZFWZhuZiGuDianSLMC", arrowsize=0.6];
+    1 -> 2 [label="1"];
+    2 -> 3 [label="2"];
+    2 -> 8 [label="3"];
+    2 -> 13 [label="4"];
+    8 -> 9 [label="2"];
+    8 -> 11 [label="4"];
+    13 -> 14 [label="2"];
+    14 -> 15 [label="3"];
+    13 -> 16 [label="3"];
+    1 -> 18 [label="2"];
+    18 -> 19 [label="1"];
+    18 -> 24 [label="3"];
+    18 -> 29 [label="4"];
+    29 -> 30 [label="1"];
+    30 -> 31 [label="3"];
 }

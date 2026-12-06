@@ -1,16 +1,30 @@
 digraph g {
-    bgcolor=transparent
-    rankdir=TB
-    graph [nodesep=0.8, ranksep=0.4]
-    node [shape=circle, fixedsize=true, width=0.4, color="#586e75", fontcolor="#b58900", fontsize=20, fontname="Ysabeau, LXGWSong"]
-    edge [arrowhead=none, color="#586e75", fontcolor="#268bd2", fontsize=16, fontname="Ysabeau, LXGWSong" arrowsize=0.6]
-
-    a -> {b,c,d}
-    b -> {c,f}
-    c -> {d,e}
-    d -> e -> f
-
-    {rank="same"; a; b}
-    {rank="same"; c; f}
-    {rank="same"; d; e}
+    bgcolor="transparent";
+    rankdir="TB";
+    graph [nodesep=0.8, ranksep=0.4];
+    node [shape="circle", fixedsize="true", width=0.4, color="#586e75", fontcolor="#b58900", fontsize=20, fontname="YsabeauText, FZFWZhuZiGuDianSLMC"];
+    edge [arrowhead="none", color="#586e75", fontcolor="#268bd2", fontsize=16, fontname="YsabeauText, FZFWZhuZiGuDianSLMC", arrowsize=0.6];
+    a -> b;
+    a -> c;
+    a -> d;
+    b -> c;
+    b -> f;
+    c -> d;
+    c -> e;
+    d -> e -> f;
+    {
+        rank="same";
+        a;
+        b;
+    }
+    {
+        rank="same";
+        c;
+        f;
+    }
+    {
+        rank="same";
+        d;
+        e;
+    }
 }

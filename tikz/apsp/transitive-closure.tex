@@ -1,0 +1,29 @@
+\documentclass[tikz]{standalone}
+\usepackage{avanti-tikz4slides}
+
+\tikzset{font=\large}
+\tikzset{base/.style={smooth, very thick, SolarizedBase01}}
+\tikzset{arrow/.style={->, -{Stealth[scale=0.8]}, base}}
+\tikzset{point/.style={circle, minimum height=0.5cm, base, draw=SolarizedBase01, fill=SolarizedBase2}}
+
+\begin{document}
+
+\begin{tikzpicture}
+
+    \pgfmathsetmacro{\l}{2};
+
+    \node [point] (1) at (0,0) {$1$};
+    \path (1) ++(\l,0) node[point] (2) {$2$};
+    \path (1) ++(\l,-\l) node[point] (3) {$3$};
+    \path (1) ++(0,-\l) node[point] (4) {$4$};
+
+    \draw [arrow] (2) -- (4);
+    \draw [arrow] (4) -- (1);
+    \draw [arrow] (4) -- (3);
+
+    \draw [arrow] (2) to [out=250, in=110] (3);
+    \draw [arrow] (3) to [out=70, in=290] (2);
+
+\end{tikzpicture}
+
+\end{document}
