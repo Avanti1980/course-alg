@@ -962,7 +962,7 @@ dist<span class="token punctuation">,</span> pred <span class="token operator">=
         step <span class="token operator">+=</span> <span class="token number">1</span>
         du<span class="token punctuation">,</span> u <span class="token operator">=</span> heapq<span class="token punctuation">.</span>heappop<span class="token punctuation">(</span>h<span class="token punctuation">)</span>  <span class="token comment"># 最小元出堆</span>
         <span class="token keyword keyword-if">if</span> du <span class="token operator">!=</span> dist<span class="token punctuation">[</span>u<span class="token punctuation">]</span><span class="token punctuation">:</span>
-            <span class="token keyword keyword-if">if</span> verbose<span class="token punctuation">:</span>
+            <span class="token keyword keyword-if">if</span> verbose<span class="token punctuation">:</span>  <span class="token comment"># python的heapq不支持decrease-key操作 需结合懒惰删除</span>
                 <span class="token keyword keyword-print">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"第</span><span class="token interpolation"><span class="token punctuation">{</span>step<span class="token punctuation">}</span></span><span class="token string">轮: 边(</span><span class="token interpolation"><span class="token punctuation">{</span>u<span class="token punctuation">}</span></span><span class="token string">,</span><span class="token interpolation"><span class="token punctuation">{</span>du<span class="token punctuation">}</span></span><span class="token string">)出堆, 过期值, 丢弃"</span></span><span class="token punctuation">)</span>
             <span class="token keyword keyword-continue">continue</span>
         <span class="token keyword keyword-if">if</span> verbose<span class="token punctuation">:</span>
@@ -1203,8 +1203,7 @@ dist<span class="token punctuation">,</span> pred <span class="token operator">=
 <li>第 22 章</li>
 </ul>
 <div class="bottom4"></div>
-<p>计算题：22.1-1、22.4-1</p>
-<p>设计分析题：22.1-3、22-3</p>
+<p>习题：22.1-1、22.1-3、22.4-1、22-3</p>
 </section>
       </div>
     </div>

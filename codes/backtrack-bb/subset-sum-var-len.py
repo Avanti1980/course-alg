@@ -9,11 +9,11 @@ def subset_sum(i, s, left, x):
                 x.append(j)
                 print(x)
                 x.pop()
-            elif j < n-1:  # 否则 若选择w[j]可满足限界条件 递归
+            elif j < n - 1:  # 否则 若选择w[j]可满足限界条件 递归
                 if s + left >= M and s + w[j] + w[j + 1] <= M:
                     x.append(j)
                     left = 0
-                    for k in range(j+1, n):
+                    for k in range(j + 1, n):
                         left += w[k]
                     subset_sum(j + 1, s + w[j], left, x)
                     x.pop()

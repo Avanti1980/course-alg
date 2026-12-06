@@ -24,10 +24,14 @@ presentation:
 @import "../plugin/chalkboard/style.css"
 @import "../plugin/reveal.js-menu/menu.js"
 
-<!-- slide vertical=true data-notes="" -->
+<!-- slide data-notes="" -->
 
-##### 4-皇后问题初试
+##### 子集和数 定长元组
 
 ---
 
-<img src="../dot/four-queen/four-queen.svg" class="center top-8">
+$n=6$，$(w_1, w_2, w_3, w_4, w_5, w_6) = (5, 10, 12, 13, 15, 18)$，$M = 30$
+
+三元组为：(待选数下标,已选数之和,剩余数之和)
+
+<img src="../dot/subset-sum/subset-sum-example-fix-len.svg" class="center width92">
