@@ -210,6 +210,7 @@
 
 // 09.md 4皇后分支限界画队列
 @include subtable-fullborder(0, 0, 2, 7);
+@include subtable-fullborder(1, 1, 2, 7);
 
 // 09.md 画华容道
 @include subtable-fullborder(1, 4, 1, 4);

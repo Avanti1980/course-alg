@@ -26,12 +26,20 @@ presentation:
 
 <!-- slide data-notes="" -->
 
-##### 子集和数 定长元组
+##### 华容道 分支限界
 
 ---
 
-$n=6$，$(w_1, w_2, w_3, w_4, w_5, w_6) = (5, 10, 12, 13, 15, 18)$，$M = 30$
+<img src="../dot/backtrack-bb/klotski.svg" class="width92 center">
 
-三元组为：(待选数下标,已选数之和,剩余数之和)
+<!-- slide vertical=true data-notes="" -->
 
-<img src="../dot/subset-sum/subset-sum-example-fix-len.svg" class="center width92">
+##### 华容道 LC-分支限界
+
+---
+
+$f(X)$取根结点到$X$的路径长度
+
+$\hat{g}(X)$为不在其正确位置的牌数目
+
+<img src="../dot/backtrack-bb/klotski-lc.svg" class="width60 lefta right4 top-16 bottom-10">

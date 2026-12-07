@@ -1,15 +1,15 @@
 def find_hamilton_cycles(
     g: dict[str | int, list[str | int]], s: str
 ) -> list[list[str | int]]:
-    """找出无向图g中从s出发的所有哈密尔顿回路"""
+    """找出无向图g中从s出发的所有哈密顿回路"""
     n = len(g)  # 点数
     visited = {v: False for v in g}
     visited[s] = True  # 起点标记为已访问
     cycle = [s]
     sol = []
 
-    def backtrack(u):
-        """递归从u出发找哈密尔顿回路"""
+    def backtrack(u: str | int) -> None:
+        """递归从u出发找哈密顿回路"""
         for v in g[u]:
             if v == s:
                 if len(cycle) == n:  # 构成回路

@@ -11,7 +11,7 @@ def solve_nqueen_rec(n: int) -> int:
     queen: list[int] = [0] * n  # 解是n元组
     count: int = 0  # 解计数
 
-    def backtrack(row) -> None:
+    def backtrack(row: int) -> None:
         """递归放置第row行的皇后"""
         nonlocal count
         for col in range(n):  # 遍历每行的n格
