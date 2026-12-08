@@ -56,9 +56,11 @@ presentation:
 
 ---
 
-算法导论 3^rd^
+课外阅读：算法导论 4ed 第 24 章
 
-26.1-1、26.2-3、26.3-1
+<div class="bottom2"></div>
+
+24.1-1、24.2-3、24.3-1
 
 <!-- slide data-notes="" -->
 
