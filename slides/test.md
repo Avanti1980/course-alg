@@ -24,22 +24,4 @@ presentation:
 @import "../plugin/chalkboard/style.css"
 @import "../plugin/reveal.js-menu/menu.js"
 
-<!-- slide data-notes="" -->
 
-##### 华容道 分支限界
-
----
-
-<img src="../dot/backtrack-bb/klotski.svg" class="width92 center">
-
-<!-- slide vertical=true data-notes="" -->
-
-##### 华容道 LC-分支限界
-
----
-
-$f(X)$取根结点到$X$的路径长度
-
-$\hat{g}(X)$为不在其正确位置的牌数目
-
-<img src="../dot/backtrack-bb/klotski-lc.svg" class="width60 lefta right4 top-16 bottom-10">

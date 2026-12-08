@@ -35,8 +35,8 @@
 | 第六讲 |   [单源最短路径](slides/06.html)   |           -           |
 | 第七讲 | [全结点对最短路径](slides/07.html) |           -           |
 | 第八讲 |       [回溯](slides/08.html)       |           -           |
-| 第九讲 |              分支限界              |           -           |
-| 第十讲 |              迭代改进              |           -           |
+| 第九讲 |     [分支限界](slides/09.html)     |           -           |
+| 第十讲 |     [迭代改进](slides/10.html)     |           -           |
 
 </div>
 
@@ -53,4 +53,4 @@ _Introduction to Algorithms_ [4ed](<books/Introduction%20to%20Algorithms%20(4ed)
 贪心：[最大兼容活动集合](codes/greedy/activity-selector.ipynb)、[霍夫曼编码](codes/greedy/huffman.ipynb)、[最小生成树](codes/greedy/mst.ipynb)
 最短路径：[Bellman-Ford](codes/sp/bellman-ford.ipynb)、[Dijkstra](codes/sp/dijkstra.ipynb)、[Floyd-Warshall 等动态规划算法](codes/sp/apsp-dp.ipynb)、[传递闭包](codes/sp/transitive-closure.ipynb)、[Johnson](codes/sp/johnson.ipynb)
 回溯和分支限界：[n 皇后](codes/backtrack-bb/nqueen.ipynb)、[哈密顿回路](codes/backtrack-bb/hamilton.ipynb)、[子集和数 定长元组](codes/backtrack-bb/subset-sum-fix-len.ipynb)、[子集和数 变长元组](codes/backtrack-bb/subset-sum-var-len.ipynb)
-最大流：[Ford-Fulkerson](codes/flow/ford-fulkerson.ipynb)
+最大流：[Ford-Fulkerson](codes/max-flow/ford-fulkerson.ipynb)

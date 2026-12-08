@@ -1,9 +1,9 @@
 digraph g {
     bgcolor="transparent";
-    graph [nodesep=0, ranksep=0];
+    graph [nodesep=0, ranksep=0.8];
     rankdir="TB";
-    node [shape="none", color="#586e75", fontcolor="#b58900", fontsize=10, fontname="Ysabeau Office, FZFWZhuZiGuDianSLMC"];
-    edge [arrowhead="vee", color="#586e75", fontcolor="#268bd2", fontsize=9, fontname="Ysabeau Office, FZFWZhuZiGuDianSLMC", arrowsize=0.4];
+    node [shape="none", color="#586e75", fontcolor="#586e75", fontsize=16, fontname="Ysabeau Office SemiBold, FZFWZhuZiGuDianSLMC"];
+    edge [arrowhead="vee", color="#586e75", fontcolor="#268bd2", fontsize=20, fontname="Ysabeau Office, FZFWZhuZiGuDianSLMC", arrowsize=0.4];
     n1 [label=<<table cellspacing="0" border="1">
         <tr><td>1</td><td>2</td><td>3</td><td>4</td></tr>
         <tr><td>5</td><td>6</td><td></td><td>8</td></tr>
