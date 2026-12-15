@@ -7,7 +7,7 @@
 
 ## 概况
 
-授课：张腾 _tengzhang@hust.edu.cn_
+授课：张腾 tengzhang@hust.edu.cn
 
 时间：第 9 ~ 16 周，周一 3 ~ 4 节课、周三 3 ~ 4 节课，共 32 学时
 

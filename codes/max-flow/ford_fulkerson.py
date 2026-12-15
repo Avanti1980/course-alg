@@ -34,7 +34,7 @@ def _dfs_rec(
     pred: dict[str, str],
     visited: set,
     u: str,
-    t="t",
+    t: str = "t",
 ) -> None:
     """深度优先 递归"""
     if u == t:
